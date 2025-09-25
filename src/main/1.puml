@@ -1,0 +1,105 @@
+@startuml
+skinparam titleFontSize 20
+skinparam backgroundColor #FFFFFF
+title 旅游网站首页原型
+
+!define TOP_COLOR #F3F8FF
+!define HEADER_COLOR #F9F9F9
+!define PRICE_COLOR #FF5722
+
+' 顶部导航栏
+package "顶部导航" #TOP_COLOR {
+  component "世界风景网" as logo
+  component "搜索景点..." as search
+  component "登录/注册" as login
+  component "购物车 0" as cart
+}
+
+' 页面头部
+package "页面头部" #HEADER_COLOR {
+  component "热门景点" as hot_title
+  component "探索世界各地最受欢迎的旅游目的地" as subtitle
+}
+
+' 景点卡片1
+package "景点卡片1" {
+  rectangle "巴黎埃菲尔铁塔" as paris_img
+  rectangle "浪漫巴黎\\n法国巴黎，艺术与浪漫之都" as paris_text
+  rectangle "¥8,999 起" as paris_price #PRICE_COLOR
+  rectangle "查看详情" as paris_btn
+}
+
+' 景点卡片2
+package "景点卡片2" {
+  rectangle "京都寺庙" as kyoto_img
+  rectangle "古都京都\\n日本京都，千年古寺与庭院" as kyoto_text
+  rectangle "¥6,499 起" as kyoto_price #PRICE_COLOR
+  rectangle "查看详情" as kyoto_btn
+}
+
+' 景点卡片3
+package "景点卡片3" {
+  rectangle "马尔代夫海滩" as maldives_img
+  rectangle "马尔代夫\\n碧海蓝天，奢华海岛度假" as maldives_text
+  rectangle "¥12,800 起" as maldives_price #PRICE_COLOR
+  rectangle "查看详情" as maldives_btn
+}
+
+' 页脚
+package "页脚" {
+  component "© 2023 世界风景网 | 客服热线: 400-123-4567 | 邮箱: contact@worldview.com" as footer
+}
+
+' 布局排列 - 顶部导航
+logo -[hidden]- search
+search -[hidden]- login
+login -[hidden]- cart
+
+' 布局排列 - 页面头部
+hot_title -[hidden]- subtitle
+
+' 布局排列 - 卡片内部
+paris_img -[hidden]- paris_text
+paris_text -[hidden]- paris_price
+paris_price -[hidden]- paris_btn
+
+kyoto_img -[hidden]- kyoto_text
+kyoto_text -[hidden]- kyoto_price
+kyoto_price -[hidden]- kyoto_btn
+
+maldives_img -[hidden]- maldives_text
+maldives_text -[hidden]- maldives_price
+maldives_price -[hidden]- maldives_btn
+
+' 垂直布局关系
+logo -[hidden]d-> hot_title
+hot_title -[hidden]d-> paris_img
+paris_img -[hidden]d-> kyoto_img
+kyoto_img -[hidden]d-> maldives_img
+maldives_img -[hidden]d-> footer
+
+' 交互关系
+logo --> "首页" : 点击
+login --> "登录页" : 点击
+cart --> "购物车页" : 点击
+paris_btn --> "巴黎详情页" : 点击
+kyoto_btn --> "京都详情页" : 点击
+maldives_btn --> "马尔代夫详情页" : 点击
+
+' 样式调整
+skinparam component {
+  BackgroundColor<<top>> TOP_COLOR
+  BorderColor<<top>> #CCCCCC
+}
+
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor #CCCCCC
+}
+
+skinparam package {
+  BackgroundColor White
+  BorderColor White
+}
+
+@enduml
